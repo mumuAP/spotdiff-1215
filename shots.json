@@ -1,5 +1,6 @@
 [
-  { "name": "1-start.jpg", "query": "?shot=start&seed=1" },
-  { "name": "2-play.jpg", "query": "?shot=play&seed=1" },
-  { "name": "3-end.jpg", "query": "?shot=end&seed=1" }
+  { "name": "1-cover-hunt.jpg", "query": "?shot=hunt&seed=7" },
+  { "name": "2-hard-case.jpg", "query": "?shot=expert&seed=7" },
+  { "name": "3-case-solved.jpg", "query": "?shot=solved&seed=7" },
+  { "name": "4-hint-and-penalty.jpg", "query": "?shot=hint&seed=7" }
 ]

@@ -1,0 +1,17 @@
+// Highlight one quarter of both paintings, never the target itself.
+export function pulseHintQuadrant(s){
+ if(!s.hints||s.pulse)return false
+ const index=s.list.findIndex((d,i)=>!s.found.includes(i))
+ const {x,y}=s.list[index]
+ s.pulse={x:x<300?0:300,y:y<278?0:278,start:s.timer.elapsed,index}
+ s.hints--;s.score-=50
+ return true
+}
+export function drawHint(b,s){
+ if(!s.pulse)return
+ const {x,y,start}=s.pulse
+ const phase=(1+Math.cos((s.timer.elapsed-start)*6))/2
+ b.c.save();b.c.shadowColor='#ffeb59';b.c.shadowBlur=30
+ b.box(x+5,y+5,290,268,'rgba(255,226,58,'+(.07+phase*.15)+')','#fff28b',12,4+phase*5)
+ b.c.restore()
+}
