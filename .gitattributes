@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.jpg binary
+*.ts -text
+LICENSE -text
