@@ -14,7 +14,7 @@ export function paintStars(b,p,d){
  }
  line('M56 129 L81 101 L136 140 L154 86 L196 70 L220 91','#fcf1b489',1.5)
  for(const [x,y] of [[56,129],[136,140],[196,70],[220,91]])star(x,y,6)
- d(0,f=>{star(0,0,9);if(f){star(-11,-6,5);star(10,8,6)}})
+ d(0,f=>{star(0,0,9);if(f){star(-10,-6,7);star(10,7,8)}})
  d(1,f=>{if(f){path('M-11 7 L15 -10 L-6 10Z',ivory,null);star(-10,7,8)}})
  glow(340,85,98,'#ffdb8a65')
  ring(340,85,42,'#ffdb8a88',1)

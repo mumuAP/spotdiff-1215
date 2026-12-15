@@ -40,10 +40,10 @@ export function drawHunt(b,s,ui,images){
    dot(x,104,6,i<s.found.length?mint:'#091a20',i<s.found.length?mint:'#91a6a0',2)
   })
   for(const x of [491,789]){star(x,57,11,brass);line('M'+x+' 17v20 m0 40v20','#bb9759',1.5)}
-  const tint=t.left<10?'#ff6a65':mint
+  const tint=t.left<10?'#ff6a65':t.left<=t.limit*.2?'#ffb456':mint
   ring(915,47,20,tint,3);line('M915 34v14l10 6 M910 20h10',tint,3)
   label(clock(t.left),948,49,42,tint,'left')
-  label('TIME LEFT',1250,50,17,brass,'right')
+  label(t.left<=t.limit*.2?'HURRY!':'TIME LEFT',1250,50,17,t.left<=t.limit*.2?tint:brass,'right')
   box(891,82,360,16,'#061b1e','#55817d',8,1.5)
   box(894,85,Math.max(.1,354*t.left/t.limit),10,tint,null,5)
   for(let j=1;j<12;j++)box(894+j*29.5,85,2,10,'#08242b88',null)
@@ -73,9 +73,10 @@ export function drawHunt(b,s,ui,images){
  }
  button(b,ui,87,751,128,'Cases','cases')
  button(b,ui,264,751,190,'Hint  [H]   ×'+s.hints,'hint',true,s.hints>0&&!s.pulse)
- label('SCORE',437,750,16,brass)
+ label(s.pulse?'−50 PTS':'SCORE',430,750,16,s.pulse?'#ff9d89':brass)
  label(String(s.score),521,750,34)
  label((s.combo||0)+'× COMBO',691,750,26,mint)
+ if(s.combo>0)box(620,771,142*Math.max(0,1-age/7),4,mint,null,2)
  label('Hold Z to zoom',910,750,18)
  button(b,ui,1085,751,118,ui.archive.muted?'Unmute':'Mute  M','mute')
  button(b,ui,1208,751,100,'Ⅱ   P','pause')

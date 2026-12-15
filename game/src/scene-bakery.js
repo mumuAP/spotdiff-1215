@@ -95,7 +95,7 @@ export function paintBakery(b,p,d){
   oval(x===279?258:388,273,15,7,'#ff9a70',null)
   line('M'+(x-7)+' 226 q7 -6 14 0',ink,3)
  }
- d(4,f=>{if(f)for(let i=0;i<3;i++)line('M'+(-18+i*15)+' -15 l2 13','#a35b36',5)})
+ d(4,f=>{if(f)for(let i=0;i<3;i++)line('M'+(-18+i*17)+' -15 l2 16','#a35b36',5)})
  for(const x of [0,1])at(322,278,()=>{
   line('M65 -4 l34 -8 M66 4 l37 3 M65 12 l30 12',ink,2.5)
  },x?1:-1,0,1)
@@ -105,6 +105,11 @@ export function paintBakery(b,p,d){
  path('M268 175 Q317 161 370 169 L364 194 Q317 187 275 201Z','#ffcf87')
  line('M284 171 l-7 -23 M350 165 l6 -24 M316 166 l-1 -18','#bc7447',2.3)
  star(321,180,9,coral)
+ // Toasted freckles sit just outside the whisker pads.
+ for(const x of [261,382]){
+  dot(x,269,1.6,'#a04932');dot(x+6,274,1.3,'#a04932');dot(x-5,275,1.2,'#a04932')
+ }
+ for(const x of [279,365])dot(x+4,255,1.7,ivory)
  shelf(-5,411,610)
  box(0,431,600,130,grad(431,125,'#c76838','#733035'),null)
  for(let i=0;i<10;i++)line('M0 '+(432+i*14)+'h600','#5c293555')

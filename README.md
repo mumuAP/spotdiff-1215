@@ -20,3 +20,9 @@ Run `node serve.ts` from the repository with Node 24. Open http://localhost:8080
 ## Local checks
 
 Run `node tools/diff-check.mjs`, `node tools/play.mjs`, `node tools/shoot.mjs` and `node tools/verify.mjs` separately. Browser tools start a temporary local server on port 8080 and use a fresh Chrome or Edge profile. Close your local preview first. The capture tool refreshes the four JPEGs. The verifier compares two complete builds.
+
+### Windows
+
+Double-click **Play.cmd** to start the local server and open the game. Keep the terminal open during play. Close it when finished.
+
+When a Chromium renderer cannot start, run `node tools/state-test.mjs`, `node tools/input-test.mjs` and `node tools/serve-check.mjs` for game logic, input simulation and static serving. On Windows with the MSHTML document engine, `./tools/windows-check.ps1` runs a separate compatibility pass. It translates the drawing code to older JavaScript syntax, supplies missing Canvas path operations, drives the game handlers, checks pixels and captures the four game canvases as JPEGs. Run `node tools/verify.mjs` last. The compatibility tests do not measure Chrome's viewport or verify audio output.

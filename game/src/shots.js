@@ -4,7 +4,7 @@ import {pulseHintQuadrant} from './hints.js'
 export function replayShot(name){
  const [level,hits,wait]=({
   hunt:[0,[1,3,6,7],51],
-  expert:[4,[0,2,3,4,6,8],71],
+  expert:[4,[0,2,3,4,6,8],78],
   solved:[1,[0,1,2,3,4,5,6,7,8],34],
   hint:[3,[0,4,6,8],40]
  })[name]

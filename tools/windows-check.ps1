@@ -27,6 +27,8 @@ function Open-GalleryView([string]$name){
  if($status -ne 'done'){throw "$name render failed $status"}
  return ,$page
 }
+$played=Open-GalleryView 'flow'
+Write-Output 'MSHTML input and render flow passed'
 $shots=Get-Content -Raw shots.json | ConvertFrom-Json
 for($i=0;$i -lt 6;$i++){
  $doc=Open-GalleryView "view$i"

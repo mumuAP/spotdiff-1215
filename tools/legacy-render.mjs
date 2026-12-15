@@ -1,4 +1,4 @@
-// Compile only the drawing modules to the syntax of the installed MSHTML browser.
+// Compile the game modules to the syntax of the installed MSHTML browser.
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {replayShot} from '../game/src/shots.js'
 import {cases} from '../game/src/levels.js'
@@ -37,7 +37,31 @@ function arrows(s){
 }
 function compile(name){
  let s=source('game/src/'+name+'.js').replace(/^import .*$/gm,'').replace(/export /g,'')
- if(name==='hints')s=s.slice(s.indexOf('function drawHint'))
+ s=s.replaceAll('s.pulse?.index','(s.pulse||{}).index')
+ .replaceAll('s.pulse?.start','(s.pulse||{}).start')
+ .replaceAll('m?.time','(m||{}).time')
+ .replaceAll('s.level??0','(s.level||0)')
+ .replaceAll('hover?.id','(hover||{}).id')
+ .replaceAll('data?.records','(data||{}).records')
+ .replaceAll('archive[i]?.stars','(archive[i]||{}).stars')
+ .replaceAll(/(r|old)\?\.(score|stars)/g,'($1||{}).$2')
+ .replaceAll('originals[level]??=render(level,false)','originals[level]||(originals[level]=render(level,false))')
+ .replaceAll('{...point,time:', '{x:point.x,y:point.y,side:point.side,time:')
+ .replaceAll('y:y-136,side}', 'y:y-136,side:side}')
+ .replaceAll('{x,y}', '{x:x,y:y}')
+ .replaceAll('const {x:x,y:y}','const {x,y}')
+ .replaceAll('const {x,y} = specs','const {x,y}=specs')
+ .replaceAll('catch{','catch(ignored){')
+ .replace('return {level,','return {level:level,')
+ .replace('const ui={archive,','const ui={archive:archive,')
+ .replace('s.burst={index,','s.burst={index:index,')
+ .replace('start:s.timer.elapsed,index}', 'start:s.timer.elapsed,index:index}')
+ .replace('([name,skill],i)=>{','(entry,i)=>{var name=entry[0],skill=entry[1];')
+ .replace('const [name,skill]=cases[s.level],t=', 'const [name,skill]=cases[s.level];var t=')
+ .replaceAll('canvas.getBoundingClientRect()', 'bounds(canvas)')
+ .replaceAll('performance.now()','simTime')
+ .replaceAll('requestAnimationFrame(frame)','scheduled=frame')
+ .replace('Array.from({length:6},(_,i)=>i)','[0,1,2,3,4,5]')
  s=s.replace('for(const z of [y-6,y+h+6])','for(var iz=0,z;iz<2&&(z=iz?y+h+6:y-6,true);iz++)').replace('{x,y,w,id}','{x:x,y:y,w:w,id:id}').replace('{x,y} = specs','{x,y}=specs').replace('grad(0,62,...(i%2?', 'grad.apply(null,[0,62].concat(i%2?').replace("'#ff7951'])),ink","'#ff7951'])),ink").replace('grad(y,h,...colors){','grad(y,h){var colors=Array.prototype.slice.call(arguments,2);').replace('c.fill(path)','path.trace(c);c.fill()').replace('c.stroke(path)','path.trace(c);c.stroke()')
  .replaceAll('?.index',' && s.burst.index').replace('index===s.burst && s.burst.index','s.burst && index===s.burst.index')
  .replace('m?.time','(m?m.time:0)').replace('for(const index of s.found)','for(const index of s.found)')
@@ -66,8 +90,10 @@ function compile(name){
  return s
 }
 mkdirSync('out',{recursive:true})
-const modules=['brush','props','random','difference-applier','scene-bakery','scene-orchid','scene-express','scene-pearl','scene-stars','scene-workshop','scene-renderer','countdown-timer','hints','markers','hud']
+const modules=['brush','props','random','difference-applier','scene-bakery','scene-orchid','scene-express','scene-pearl','scene-stars','scene-workshop','scene-renderer','countdown-timer','hints','markers','hud','case-select','game-loop','game-state','hit-test','input','scoring','storage','audio']
 const program=source('tools/canvas-compat.js')+'\nvar cases='+JSON.stringify(cases)+',differences='+JSON.stringify(differences)+';\n'+modules.map(compile).join('\n')
+const testHTML='<!doctype html><html><head><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta charset="utf-8"></head><body style="margin:0"><canvas id="screen" width="1920" height="1200" style="width:1280px;height:800px"></canvas><input id="result"><input id="audit"><script>window.onerror=function(m,u,l){document.getElementById("result").value=m+" line "+l;return true}</script><script>\n'+program+'\n'+source('tools/legacy-input.js')+'</script></body></html>'
+writeFileSync('out/flow.html','\ufeff'+testHTML)
 const views=JSON.parse(source('shots.json')).map(({query})=>replayShot(new URLSearchParams(query).get('shot')))
 for(let level of [2,5])views.push({level,list:differences[level],mode:'play',found:[],timer:{limit:120,left:90,elapsed:30},hints:3,last:0,score:0,combo:0})
 for(const [i,state] of views.entries()){

@@ -44,9 +44,9 @@ export function paintOrchids(b,p,d){
  d(4,f=>at(0,0,face,f?-1:1,0,1))
  // Hanging vines and orchid spikes.
  for(let i=0;i<7;i++){
-  const x=i*22-15,y=212-i*24
+  const x=i*22-19,y=212-i*28
   line('M'+x+' 0v'+y,teal,3)
-  for(let j=0;j<y;j+=23)leaf(x,j,2.4*(j%2?1:-1),.78,j%2?teal:'#6ca545')
+  for(let j=0;j<y;j+=23)if(i<4||j<25||j>90)leaf(x,j,2.4*(j%2?1:-1),.78,j%2?teal:'#6ca545')
  }
  box(0,387,600,169,grad(387,169,'#ab633e','#deb367'),null)
  for(let i=0;i<7;i++)line('M0 '+(404+i*26)+' h600','#855141')

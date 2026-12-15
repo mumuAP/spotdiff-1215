@@ -39,7 +39,7 @@ export function paintWorkshop(b,p,d){
  clock(291,242,104)
  d(5,f=>{dot(0,0,13,teal,ink);if(f)ring(0,0,7,gold,3);else star(0,0,11,gold)})
  brass(380,137,21)
- d(2,f=>{for(let i=-1;i<=(f?1:0);i++)box(i*8-2,-7,4,14,ink,null)})
+ d(2,f=>{for(let i=-1;i<=(f?1:0);i++)box(i*8-3,-8,6,16,ink,null,2)})
  clock(137,241,62)
  d(4,f=>{box(-12,-8,24,16,ivory,null);text(f?'IX':'XI',0,0,15)})
  box(414,169,105,228,teal,ink,8)

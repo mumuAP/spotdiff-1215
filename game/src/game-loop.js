@@ -24,6 +24,7 @@ export function runGame(query,render){
  function original(level){return originals[level]??=render(level,false)}
  let pair
  function load(){
+  canvas.style.cursor='default'
   pair=[original(s.level),render(s.level,true)]
   previous=performance.now()
  }
@@ -49,6 +50,7 @@ export function runGame(query,render){
    if(id==='hint'&&pulseHintQuadrant(s))audio.play('hint')
    if(id==='inspect'){
     const event=inspect(s,point)
+    if(s.mode!=='play')canvas.style.cursor='default'
     if(event)audio.play(event)
     if(s.mode==='solved'){
      const old=archive.records[s.level]
@@ -70,6 +72,7 @@ export function runGame(query,render){
    const event=advance(s,Math.max(0,(now-previous)/1000))
    if(event)audio.play(event)
   }
+  if(s.mode!=='play')canvas.style.cursor='default'
   previous=now;draw();requestAnimationFrame(frame)
  }
  if(shot){load();draw();return}
