@@ -32,7 +32,7 @@ export function drawHunt(b,s,ui,images){
   text(name,28,73,39,cream,'Georgia','bold','left')
   const age=t.elapsed-s.last
   at(640,48,()=>{
-   label(String(left),-65,2,86,cream)
+   label(String(left),left>=10?-75:-65,2,left>=10?76:86,cream)
    label('LEFT',40,5,45,brass)
   },1+.18*Math.exp(-10*age)*Math.sin(24*age))
   s.list.forEach((d,i)=>{
@@ -61,6 +61,9 @@ export function drawHunt(b,s,ui,images){
    c.drawImage(images[side],0,0,600,556)
    drawHint(b,s)
    drawMarkers(b,s,side,images)
+   b.path('M217 548 H383 L397 561 L383 574 H217 L203 561Z',night,brass,2)
+   star(223,561,6,brass);star(377,561,6,brass)
+   label(side?'F O R G E R Y':'O R I G I N A L',300,561,15,cream)
   })
  }
  if(solved){

@@ -3,6 +3,7 @@ import {randomStream} from './random.js'
 export function drawMarkers(b,s,side,images){
  const {at,ring,oval,line,text,star,c}=b
  const age=s.mode==='solved'?1:s.timer.elapsed-s.last
+ if(s.mode==='play'&&s.pointer)drawLoupe(b,s,side,images)
  for(const index of s.found){
   const {x,y,r}=s.list[index]
   const recent=index===s.burst?.index && age<.65
@@ -25,14 +26,16 @@ export function drawMarkers(b,s,side,images){
   b.box(-37,31,74,38,'#bc1732','white',12,3)
   text('−5s',0,50,28,'white','Arial')
  })
- if(s.mode!=='play'||!s.pointer)return
+ }
+function drawLoupe(b,s,side,images){
+ const {at,ring,line,c}=b
  const {x,y}=s.pointer
  const zoom=s.zoom||s.right
  at(x,y,()=>{
-  const r=zoom?76:18
-  if(zoom){
+  const r=zoom?76:23,scale=zoom?2:1.24
+  {
    c.save();c.beginPath();c.arc(0,0,r,0,7);c.clip()
-   c.drawImage(images[side],-2*x,-2*y,1200,1112);c.restore()
+   c.drawImage(images[side],-scale*x,-scale*y,600*scale,556*scale);c.restore()
   }
   ring(0,0,r,'#19202b',5);ring(0,0,r,'#fff6c5',2.5)
   line('M-6 0h12 M0 -6v12','#201629',3)

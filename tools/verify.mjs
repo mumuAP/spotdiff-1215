@@ -1,6 +1,6 @@
 // Build twice and independently check this static ES-module game and its JPEG evidence.
 import {execFileSync} from 'node:child_process'
-import {readFileSync,readdirSync,lstatSync,existsSync} from 'node:fs'
+import {readFileSync,readdirSync,lstatSync} from 'node:fs'
 import {relative,resolve,dirname,join} from 'node:path'
 import assert from 'node:assert/strict'
 import {buildDossier} from '../vendor/makefun-game.ts'

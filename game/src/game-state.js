@@ -22,7 +22,7 @@ export function inspect(s,point){
  if(s.pulse?.index===index)s.pulse=null
  s.burst={index,gain:rewardFind(s)}
  if(s.found.length===s.list.length){
-  s.stars=rateCase(s);s.mode='solved'
+  s.stars=rateCase(s);s.pulse=null;s.miss=null;s.mode='solved'
   return 'solved'
  }
  return 'found'

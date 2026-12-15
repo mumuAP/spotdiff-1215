@@ -15,7 +15,7 @@ export async function withBrowser(run){
  let proc,ws
  try{
   await new Promise((ok,no)=>{serve.stdout.once('data',ok);serve.once('exit',()=>no(Error('Port 8080 unavailable')))})
-  proc=spawn(chrome,['--headless=new','--disable-gpu','--in-process-gpu','--disable-component-update','--disable-background-networking','--no-default-browser-check','--no-first-run','--disable-sync','--disable-extensions','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{windowsHide:true})
+  proc=spawn(chrome,['--headless=new','--disable-gpu','--in-process-gpu','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost','--disable-component-update','--disable-background-networking','--no-default-browser-check','--no-first-run','--disable-sync','--disable-extensions','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{windowsHide:true})
   proc.stderr.on('data',data=>{if(/FATAL/.test(data)) console.log(String(data).slice(0,240))})
   proc.on('exit',code=>{if(!proc.killed)console.log('Browser exited',code)})
   const file=join(profile,'DevToolsActivePort')

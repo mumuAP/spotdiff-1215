@@ -12,9 +12,11 @@ import {replayShot} from './shots.js'
 export function runGame(query,render){
  const canvas=document.querySelector('canvas'),c=canvas.getContext('2d')
  
- const b=makeBrush(c),audio=makeAudio(),shot=query.get('shot'),debug=query.has('debug')
+ const shot=query.get('shot'),debug=query.has('debug')
+ const audio=makeAudio()
  if(shot){canvas.width=1280;canvas.height=800}
  c.scale(canvas.width/1280,canvas.height/800)
+ const b=makeBrush(c)
  const archive=shot||debug?{records:[],muted:true}:readArchive()
  const ui={archive,buttons:[],selected:0}
  let s=shot?replayShot(shot):{mode:'title'},previous=performance.now()
